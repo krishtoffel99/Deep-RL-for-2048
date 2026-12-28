@@ -11,7 +11,13 @@ class PolicyNetwork(nn.Module):
         self.linear_relu_softmax = nn.Sequential(
             nn.Linear(2*(4*4) , 10),
             nn.ReLU(), 
-            nn.Linear(10 , 6), 
+            nn.Linear(10 , 10), 
+            nn.ReLU(), 
+            nn.Linear(10 , 10), 
+            nn.ReLU(), 
+            nn.Linear(10 , 8), 
+            nn.ReLU(), 
+            nn.Linear(8 , 6), 
             nn.ReLU(), 
             nn.Linear(6 , 4), 
             nn.LogSoftmax(dim = 1)
@@ -51,8 +57,10 @@ class Agent:
         logit = self.policy(torch_game_state)
         # Extract probabilities associated with the prediction: 
         probs = torch.exp(logit[0]).detach().numpy()
+        # Check for probs that are zero, to prevent undefined logs: 
+        probs_masked = probs[probs > 0]
         # Computing policy entropy for diagnosis: 
-        self.entropy.append(-probs.dot(np.log(probs)))
+        self.entropy.append(-probs_masked.dot(np.log(probs_masked)))
         # Sample distribution to obtain action choice
         action_indices = [0 , 1 , 2 , 3 ] 
         # Look over possible actions and determine illegal moves. Set these probabilities to zero to prevent the agent from trying futile moves

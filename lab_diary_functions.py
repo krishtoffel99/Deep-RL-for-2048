@@ -33,7 +33,7 @@ def log_run(config, root):
 
     # Date and time stamp: 
     date_time_stamp = datetime.now().strftime("%d%m%Y-%H%M%S")
-    run_directory = Path(root)/f"{date_time_stamp}_lr{config.LEARNING_RATE}_gamma{config.GAMMA}_seed{config.SEED}"
+    run_directory = Path(root)/f"{date_time_stamp}_gamma{config.GAMMA}_seed{config.SEED}"
 
     # make the directory:
     run_directory.mkdir(parents = True)

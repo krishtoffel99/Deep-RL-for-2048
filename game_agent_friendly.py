@@ -190,26 +190,17 @@ class GameLoop:
 
             #REWARD########################################################################################
             # Compute reward associated with action: 
-            # Provide a reward if the agent increases the maximum tile on the board:
+            # # Give a reward of 1 for just making a move (this should incentivise the agent to just play for as long as possible):
+            r = 1
+
+            # Provide an extra +1 reward if the agent increases the maximum tile on the board:
             if (np.max(self.game.game_state)==np.max(self.agent.history[-1])): 
-                r = 0
+                r = r
             else: 
-                r = 1
-
-            # # Give an extra reward proportional to the difference in number of neighbouring tiles:
-            r += (gf.count_pairs(self.game.game_state) - gf.count_pairs(self.agent.history[-1]))
-            # # Supply negative rewards for taking an action that does not change the game-board:
-            # if (self.game.game_state == states[-1]).all(): 
-            #     r += -2
-
-            # Supplying further negative rewards and terminating the state if the agent visits the same state 4 times in a row: 
-            # if (len(states) >= 4) and (self.game.game_state == states[-3]).all(): 
-            #     r = -5 
+                r += 1
 
             rewards.append(r)
 
-            # if (len(states) >= 4) and (self.game.game_state == states[-3]).all(): 
-            #     running = False
             #END REWARD###################################################################################
 
             # Check if agent trapped in terminal state (game over):

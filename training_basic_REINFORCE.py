@@ -9,7 +9,7 @@ from pathlib import Path
 model_dir = Path(__file__).resolve().parent.parent / "models"
 sys.path.append(str(model_dir))
 
-from models import v1 as model
+from models import v0 as model
 
 # Get GPU device if available:
 device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
@@ -65,8 +65,8 @@ class Config:
     SEED : int
 
     
-config = Config(NUM_EPISODES=10000 , LEARNING_RATE= 1e-6 , GAMMA=0.9 , SEED=None)
-
+config = Config(NUM_EPISODES=10 , LEARNING_RATE= 1e-4, GAMMA=0.9 , SEED=None)
+ 
 # Using an ADAM optimiser for an initial test
 optimiser = optim.Adam(policy_model.parameters(), lr = config.LEARNING_RATE, weight_decay=1e-5)
 
@@ -93,6 +93,8 @@ for n in range(config.NUM_EPISODES):
     # Compute loss: 
     G, loss = reinforce_loss(agent, rewards, config.GAMMA)
 
+    if n == 0: 
+        print(states)
     # Compute gradients: 
     loss.backward() 
 

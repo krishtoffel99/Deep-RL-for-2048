@@ -39,7 +39,6 @@ class Agent:
     def agent_key_press(self):
         # Obtain observation: 
         state = self.observation()
-
         # Load state as a normalised vector: 
         mask = (state > 0)
         state_normed = np.where(mask , np.log2(state), state)/11
@@ -49,8 +48,10 @@ class Agent:
         logit = self.policy(torch_game_state)
         # Extract probabilities associated with the prediction: 
         probs = torch.exp(logit[0]).detach().numpy()
+        # Check for probs that are zero, to prevent undefined logs: 
+        probs_masked = probs[probs > 0]
         # Computing policy entropy for diagnosis: 
-        self.entropy.append(-probs.dot(np.log(probs)))
+        self.entropy.append(-probs_masked.dot(np.log(probs_masked)))
         # Sample distribution to obtain action choice
         action_indices = [0 , 1 , 2 , 3 ] 
         # Look over possible actions and determine illegal moves. Set these probabilities to zero to prevent the agent from trying futile moves
