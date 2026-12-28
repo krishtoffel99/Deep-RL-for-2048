@@ -65,7 +65,7 @@ class Agent:
         # Obtain observation: 
         state = self.observation()
         # rescale state vector: 
-        state_rescaled /= np.max(state)
+        state_rescaled = state/np.max(state)
         # Load game state into a torch tensor:
         torch_game_state = torch.tensor(np.array([state_rescaled]), dtype = torch.float32, device=self.device)
         # Compute agent's logits: 
