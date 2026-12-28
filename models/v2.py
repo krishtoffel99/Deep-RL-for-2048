@@ -64,11 +64,10 @@ class Agent:
     def agent_key_press(self):
         # Obtain observation: 
         state = self.observation()
-        # Load state as a normalised vector: 
-        mask = (state > 0)
-        state_normed = np.where(mask , np.log2(state), state)/11
+        # rescale state vector: 
+        state_rescaled /= np.max(state)
         # Load game state into a torch tensor:
-        torch_game_state = torch.tensor(np.array([state_normed]), dtype = torch.float32, device=self.device)
+        torch_game_state = torch.tensor(np.array([state_rescaled]), dtype = torch.float32, device=self.device)
         # Compute agent's logits: 
         logit = self.policy(torch_game_state)
 
