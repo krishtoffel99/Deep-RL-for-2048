@@ -125,12 +125,16 @@ for n in range(config.NUM_EPISODES):
     l_critic.backward() 
     l_actor.backward() 
 
-    print((agent.scores).shape)
+    # Compute deviation from value estimates (scores) and actual returns:
+    returns = [G_t(t , rewards, config.GAMMA) for t in range(len(rewards))]
+    scores_arr = np.array([v.numpy() for v in agent.scores]).flatten()
+    value_return_mse = np.mean(returns - scores_arr)
     # Logging stuff: 
     writer.add_scalar("losses/critic_loss", l_critic , n)
+    writer.add_scalar("losses/MSE_value_v_true-return", value_return_mse, n)
     writer.add_scalar("losses/actor_loss", l_actor , n)
     writer.add_scalar("reward/episode_maxtile" , np.max(states[-1]), n)
-    writer.add_scalar("reward/episode_initial_return" , G_t(0 , rewards , config.GAMMA), n)
+    writer.add_scalar("reward/episode_initial_return" , returns[0], n)
     writer.add_scalar("reward/episode_rewards" , sum(rewards) , n)
     writer.add_scalar("episode/episode_lengths" , len(states) , n)
     writer.add_scalar("diagnostics/grad_norm" , compute_grad_norm(policy_model) , n)
