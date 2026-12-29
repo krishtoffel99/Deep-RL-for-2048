@@ -125,6 +125,7 @@ for n in range(config.NUM_EPISODES):
     l_critic.backward() 
     l_actor.backward() 
 
+    print((agent.scores).shape)
     # Logging stuff: 
     writer.add_scalar("losses/critic_loss", l_critic , n)
     writer.add_scalar("losses/actor_loss", l_actor , n)
