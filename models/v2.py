@@ -90,7 +90,7 @@ class Agent:
         # Set value of logits to -inf based on if move is invalid:
         neg_inf = torch.finfo(logit.dtype).min
         masked_logits = torch.where(valid_move_mask , logit , neg_inf)
-        probs_tensor = nn.Softmax(dim = 1)(masked_logits[0]).detach().numpy()
+        probs_tensor = nn.Softmax(dim = 0)(masked_logits[0]).detach().numpy()
         action_choice = np.random.choice(action_indices , p = probs_tensor)
 
         # Check for probs that are zero, to prevent undefined logs: 
