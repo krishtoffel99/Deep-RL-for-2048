@@ -92,7 +92,7 @@ class Config:
     GAMMA : float 
     SEED : int
 
-config = Config(NUM_EPISODES=10 , LEARNING_RATE_CRITIC= 1e-3, LEARNING_RATE_ACTOR= 1e-3, GAMMA=0.99 , SEED=None)
+config = Config(NUM_EPISODES=20000 , LEARNING_RATE_CRITIC= 1e-3, LEARNING_RATE_ACTOR= 1e-3, GAMMA=0.99 , SEED=None)
 
 optimiser_actor = optim.Adam(policy_model.parameters(), lr = config.LEARNING_RATE_ACTOR, weight_decay=1e-5)
 
