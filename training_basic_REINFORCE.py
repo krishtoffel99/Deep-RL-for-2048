@@ -98,9 +98,6 @@ for n in range(config.NUM_EPISODES):
     # Compute gradients: 
     loss.backward() 
 
-    # Clipping gradients: 
-    torch.nn.utils.clip_grad_norm_(policy_model.parameters() , max_norm = 4.0)
-
     # Logging stuff: 
     writer.add_scalar("reward/episode_maxtile" , np.max(states[-1]), n)
     writer.add_scalar("reward/episode_initial_return" , G[0], n)
