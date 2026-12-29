@@ -127,7 +127,7 @@ for n in range(config.NUM_EPISODES):
 
     # Compute deviation from value estimates (scores) and actual returns:
     returns = [G_t(t , rewards, config.GAMMA) for t in range(len(rewards))]
-    scores_arr = np.array([v.numpy() for v in agent.scores]).flatten()
+    scores_arr = np.array([v.detach().numpy() for v in agent.scores]).flatten()
     value_return_mse = np.mean(returns - scores_arr)
     # Logging stuff: 
     writer.add_scalar("losses/critic_loss", l_critic , n)
