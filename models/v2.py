@@ -85,7 +85,7 @@ class Agent:
             shift_func = action_dict[n][1]
             arr_new = shift_func(state)
             if (arr_new == state).all():
-                valid_move_mask[n] = False
+                valid_move_mask[0][n] = False
 
         # Set value of logits to -inf based on if move is invalid:
         neg_inf = torch.finfo(logit.dtype).min
